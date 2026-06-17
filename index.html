@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<title>John Doe | Accessible Portfolio</title>
+<meta name="description" content="Accessible and responsive portfolio website built with semantic HTML5, CSS, and JavaScript.">
+<meta name="keywords" content="portfolio, web developer, HTML5, CSS3, JavaScript, accessibility">
+<meta name="author" content="John Doe">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8fafc;
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  /* Skip Link */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: #000;
+    color: #fff;
+    padding: 12px;
+    z-index: 1000;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    left: 10px;
+  }
+
+  /* Header */
+  header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2563eb;
+  }
+
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  nav a:hover,
+  nav a:focus {
+    color: #2563eb;
+  }
+
+  .menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #111827;
+  }
+
+  .hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #4b5563;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+
+  .btn:hover,
+  .btn:focus {
+    background: #1d4ed8;
+  }
+
+  /* Sections */
+  section {
+    padding: 80px 0;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #111827;
+  }
+
+  /* About */
+  .about p {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    color: #4b5563;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+  }
+
+  .card h3 {
+    margin-bottom: 15px;
+    color: #2563eb;
+  }
+
+  /* Skills */
+  .skills-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    list-style: none;
+  }
+
+  .skills-list li {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+  }
+
+  /* Contact Form */
+  .contact-form {
+    max-width: 700px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+  }
+
+  input:focus,
+  textarea:focus,
+  button:focus,
+  a:focus {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  button {
+    border: none;
+    cursor: pointer;
+  }
+
+  #successMessage {
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+  }
+
+  /* Footer */
+  footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+
+    .menu-btn {
+      display: block;
+    }
+
+    nav ul {
+      position: absolute;
+      top: 75px;
+      right: 5%;
+      width: 220px;
+      background: white;
+      flex-direction: column;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      display: none;
+    }
+
+    nav ul.show {
+      display: flex;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<a href="#main-content" class="skip-link">
+  Skip to main content
+</a>
+
+<header>
+  <div class="container navbar">
+
+    <div class="logo">John Doe</div>
+
+    <button
+      class="menu-btn"
+      id="menuBtn"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navMenu">
+      ☰
+    </button>
+
+    <nav aria-label="Primary navigation">
+      <ul id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<main id="main-content">
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <h1>Hello, I'm John Doe</h1>
+
+      <p>
+        I build accessible, responsive, and user-friendly websites
+        using modern HTML5, CSS3, and JavaScript.
+      </p>
+
+      <a href="#projects" class="btn">
+        View My Work
+      </a>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <article>
+        <p>
+          I'm a front-end developer passionate about creating
+          fast, accessible, and visually appealing web experiences.
+          I follow semantic HTML5 standards and WCAG accessibility
+          guidelines to ensure every user has a great experience.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">Projects</h2>
+
+      <div class="projects-grid">
+
+        <article class="card">
+          <h3>Portfolio Website</h3>
+          <p>
+            A responsive portfolio with accessibility and SEO best practices.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Quiz Application</h3>
+          <p>
+            Interactive quiz platform with scoring and timer functionality.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>E-Commerce UI</h3>
+          <p>
+            Modern online shopping interface with responsive layouts.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">Skills</h2>
+
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Responsive Design</li>
+        <li>Accessibility</li>
+        <li>SEO</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+
+      <h2 class="section-title">Contact Me</h2>
+
+      <form class="contact-form" id="contactForm" novalidate>
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+
+          <input
+            type="text"
+            id="name"
+            required
+            aria-required="true">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+
+          <input
+            type="email"
+            id="email"
+            required
+            aria-required="true">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+
+          <textarea
+            id="message"
+            rows="5"
+            required
+            aria-required="true"></textarea>
+        </div>
+
+        <button type="submit" class="btn">
+          Send Message
+        </button>
+
+        <p id="successMessage" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 John Doe. All rights reserved.</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navMenu = document.getElementById("navMenu");
+
+  menuBtn.addEventListener("click", () => {
+
+    navMenu.classList.toggle("show");
+
+    const expanded =
+      menuBtn.getAttribute("aria-expanded") === "true";
+
+    menuBtn.setAttribute("aria-expanded", !expanded);
+  });
+
+  const contactForm = document.getElementById("contactForm");
+  const successMessage = document.getElementById("successMessage");
+
+  contactForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      successMessage.style.color = "red";
+      successMessage.textContent = "Please fill in all fields.";
+      return;
+    }
+
+    successMessage.style.color = "green";
+    successMessage.textContent =
+      "Your message has been sent successfully.";
+
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
